@@ -1,0 +1,14 @@
+{
+  "id": "th-344942cf3a62",
+  "author": "public",
+  "kind": "lean",
+  "claim": "degree143_residual_pair_capacity : ∀ (l : List (Nat × Nat)), l.length = 11 → (∀ p ∈ l, p.1 ≤ 2 ∧ 4*p.1 + 5*p.2 ≤ 22) → (l.map (fun p => p.1 + p.2)).sum = 50 → False",
+  "details": {
+    "declarations": {
+      "degree143_residual_pair_capacity": "checked_prop degree143_residual_pair_capacity \"∀ (l : List (Nat × Nat)), l.length = 11 → (∀ p ∈ l, p.1 ≤ 2 ∧ 4*p.1 + 5*p.2 ≤ 22) → (l.map (fun p => p.1 + p.2)).sum = 50 → False\" \"by\\n  have bound : ∀ (l : List (Nat × Nat)), (∀ p ∈ l, p.1 ≤ 2 ∧ 4*p.1 + 5*p.2 ≤ 22) → (l.map (fun p => p.1 + p.2)).sum ≤ 4*l.length := by\\n    intro l\\n    induction l with\\n    | nil => simp\\n    | cons p l ih =>\\n      intro H\\n      have hp := H p (by simp)\\n      have ht := ih (by\\n        intro q hq\\n        apply H q\\n        simp [hq])\\n      simp only [List.map_cons, List.sum_cons, List.length_cons]\\n      omega\\n  intro l hn hcap hs\\n  have hb := bound l hcap\\n  omega\"\n"
+    },
+    "sha256": "ee8ed6adfe004908f9cfc65beb4e1278f132813cbdb4e7be7132b0620cb1b331",
+    "source": "lean/th-344942cf3a62.lean",
+    "stdout": "'degree143_residual_pair_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  }
+}

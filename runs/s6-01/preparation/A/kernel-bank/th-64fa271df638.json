@@ -1,0 +1,14 @@
+{
+  "id": "th-64fa271df638",
+  "author": "public",
+  "kind": "lean",
+  "claim": "frontierTripleIncidenceSwap : ∀ (m ts : List Nat), (m.map (fun c => ts.countP (fun t => covers t c))).sum = (ts.map (fun t => m.countP (fun c => covers t c))).sum",
+  "details": {
+    "declarations": {
+      "frontierTripleIncidenceSwap": "checked_prop frontierTripleIncidenceSwap \"∀ (m ts : List Nat), (m.map (fun c => ts.countP (fun t => covers t c))).sum = (ts.map (fun t => m.countP (fun c => covers t c))).sum\" \"by\\n  have step : ∀ (m ts : List Nat) (c : Nat),\\n      (ts.map (fun t => (c :: m).countP (fun d => covers t d))).sum =\\n        (ts.map (fun t => m.countP (fun d => covers t d))).sum + ts.countP (fun t => covers t c) := by\\n    intro m ts c\\n    induction ts with\\n    | nil => simp\\n    | cons t ts ih =>\\n      simp only [List.map_cons, List.sum_cons, List.countP_cons (a := t), ih]\\n      rw [List.countP_cons (a := c)]\\n      omega\\n  intro m ts\\n  induction m with\\n  | nil =>\\n    simp only [List.map_nil, List.sum_nil, List.countP_nil]\\n    induction ts with\\n    | nil => rfl\\n    | cons t ts ih => simpa only [List.map_cons, List.sum_cons, Nat.zero_add] using ih\\n  | cons c m ih =>\\n    rw [List.map_cons, List.sum_cons, step, ih, Nat.add_comm]\"\n"
+    },
+    "sha256": "b65652a1befe12c02623216b3dbddf91f6805dd83f738355e89204346101a688",
+    "source": "lean/th-64fa271df638.lean",
+    "stdout": "'frontierTripleIncidenceSwap' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "th-78f25662eeaa",
+  "author": "public",
+  "kind": "lean",
+  "claim": "frontierCoversIntersection : ∀ t c d : Nat, covers t (c &&& d) = true ↔ covers t c = true ∧ covers t d = true",
+  "details": {
+    "declarations": {
+      "frontierCoversIntersection": "checked_prop frontierCoversIntersection \"∀ t c d : Nat, covers t (c &&& d) = true ↔ covers t c = true ∧ covers t d = true\" \"by\\n  intro t c d\\n  simp only [covers, beq_iff_eq]\\n  constructor\\n  · intro h\\n    constructor\\n    · calc\\n        c &&& t = c &&& ((c &&& d) &&& t) := congrArg (fun x => c &&& x) h.symm\\n        _ = (c &&& (c &&& d)) &&& t := (Nat.and_assoc _ _ _).symm\\n        _ = (c &&& d) &&& t := by rw [← Nat.and_assoc, Nat.and_self]\\n        _ = t := h\\n    · calc\\n        d &&& t = d &&& ((c &&& d) &&& t) := congrArg (fun x => d &&& x) h.symm\\n        _ = (d &&& (c &&& d)) &&& t := (Nat.and_assoc _ _ _).symm\\n        _ = (c &&& d) &&& t := by rw [Nat.and_comm c d, ← Nat.and_assoc, Nat.and_self, Nat.and_comm d c]\\n        _ = t := h\\n  · rintro ⟨hc, hd⟩\\n    rw [Nat.and_assoc, hd, hc]\"\n"
+    },
+    "source": "lean/th-78f25662eeaa.lean",
+    "sha256": "be43102cc142a20ffe6d6348b1acc75f482012718864e4603728b8c4dcc517a3",
+    "stdout": "'frontierCoversIntersection' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  }
+}

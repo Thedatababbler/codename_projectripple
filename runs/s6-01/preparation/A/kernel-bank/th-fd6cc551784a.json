@@ -1,0 +1,14 @@
+{
+  "id": "th-fd6cc551784a",
+  "author": "public",
+  "kind": "lean",
+  "claim": "heavy70_local_moment : ∀ (n0 n1 n2 n3 n4 : Nat), n0+n1+n2+n3+n4=22 → n1+2*n2+3*n3+4*n4=70 → n3+4*n4≤35 → n0=0 ∧ n1=0 ∧ n2=0 ∧ n3=18 ∧ n4=4",
+  "details": {
+    "declarations": {
+      "heavy70_local_moment": "checked_prop heavy70_local_moment \"∀ (n0 n1 n2 n3 n4 : Nat), n0+n1+n2+n3+n4=22 → n1+2*n2+3*n3+4*n4=70 → n3+4*n4≤35 → n0=0 ∧ n1=0 ∧ n2=0 ∧ n3=18 ∧ n4=4\" \"by omega\"\n"
+    },
+    "sha256": "17583a12d256a21711c264d6d5e65c83320e19254f4e97f3e7fc09be2a0f50c7",
+    "source": "lean/th-fd6cc551784a.lean",
+    "stdout": "'heavy70_local_moment' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  }
+}

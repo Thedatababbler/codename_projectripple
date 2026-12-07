@@ -1,0 +1,26 @@
+.venv/
+__pycache__/
+lean/.lake/
+.pytest_cache/
+
+# Keep experiment implementations and Lean sources alongside the runs they belong to.
+# Runtime state, raw model traffic, and downloaded papers stay on the research host.
+/runs/**
+!/runs/**/
+!/runs/**/*.py
+!/runs/**/*.cpp
+!/runs/**/*.lean
+!/runs/**/setup.json
+!/runs/s3-frontier-01/public/seed.json
+!/runs/s6-01/preparation/starting-witnesses.json
+!/runs/s6-01/preparation/sources/projective00.zip
+!/runs/s6-01/preparation/[ABC]/public-*.json
+!/runs/s6-01/preparation/[ABC]/kernel-bank/*.json
+/runs/s6-01/[ABC][12]/definitions.lean
+/runs/s4.3-01/export_openreview_reviews.py
+/runs/s4.3-01/openreview_review_export/
+
+.env
+.env.*
+!.env.example
+!.env.template

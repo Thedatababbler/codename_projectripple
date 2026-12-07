@@ -1,0 +1,16 @@
+{
+  "id": "th-a0def04d7a2b",
+  "author": "public",
+  "kind": "lean",
+  "claim": "frontierFilteredTripleCapacity : ∀ (m : Matrix) (f : Nat → Bool), Valid m → (m.map (fun c => (triples.filter f).countP (fun t => covers t c))).sum ≤ 2 * (triples.filter f).length",
+  "details": {
+    "declarations": {
+      "frontierTripleIncidenceSwap": "checked_prop frontierTripleIncidenceSwap \"∀ (m ts : List Nat), (m.map (fun c => ts.countP (fun t => covers t c))).sum = (ts.map (fun t => m.countP (fun c => covers t c))).sum\" \"by\\n  have step : ∀ (m ts : List Nat) (c : Nat),\\n      (ts.map (fun t => (c :: m).countP (fun d => covers t d))).sum =\\n        (ts.map (fun t => m.countP (fun d => covers t d))).sum + ts.countP (fun t => covers t c) := by\\n    intro m ts c\\n    induction ts with\\n    | nil => simp\\n    | cons t ts ih =>\\n      simp only [List.map_cons, List.sum_cons, List.countP_cons (a := t), ih]\\n      rw [List.countP_cons (a := c)]\\n      omega\\n  intro m ts\\n  induction m with\\n  | nil =>\\n    simp only [List.map_nil, List.sum_nil, List.countP_nil]\\n    induction ts with\\n    | nil => rfl\\n    | cons t ts ih => simpa only [List.map_cons, List.sum_cons, Nat.zero_add] using ih\\n  | cons c m ih =>\\n    rw [List.map_cons, List.sum_cons, step, ih, Nat.add_comm]\"\n",
+      "frontierMapSumBoundTwo": "checked_prop frontierMapSumBoundTwo \"∀ (xs : List Nat) (g : Nat → Nat), (∀ x ∈ xs, g x ≤ 2) → (xs.map g).sum ≤ 2 * xs.length\" \"by\\n  intro xs g\\n  induction xs with\\n  | nil => simp\\n  | cons x xs ih =>\\n    intro h\\n    have hx := h x (by simp)\\n    have ht := ih (fun y hy => h y (by simp [hy]))\\n    simp only [List.map_cons, List.sum_cons, List.length_cons]\\n    omega\"\n",
+      "frontierFilteredTripleCapacity": "checked_prop frontierFilteredTripleCapacity \"∀ (m : Matrix) (f : Nat → Bool), Valid m → (m.map (fun c => (triples.filter f).countP (fun t => covers t c))).sum ≤ 2 * (triples.filter f).length\" \"by\\n  intro m f hv\\n  rw [frontierTripleIncidenceSwap]\\n  apply frontierMapSumBoundTwo\\n  intro t ht\\n  have hm : t ∈ triples := (List.mem_filter.mp ht).1\\n  change validB m = true at hv\\n  unfold validB at hv\\n  simp only [Bool.and_eq_true] at hv\\n  first\\n  | exact of_decide_eq_true (List.all_eq_true.mp hv.2 t hm)\\n  | exact of_decide_eq_true (List.all_eq_true.mp hv.2.2 t hm)\\n  | exact of_decide_eq_true (List.all_eq_true.mp hv.2.1 t hm)\\n  | exact of_decide_eq_true (List.all_eq_true.mp hv.1.2 t hm)\\n  | exact of_decide_eq_true (List.all_eq_true.mp hv t hm)\\n  | trace_state; fail \\\"inspect validB\\\"\"\n"
+    },
+    "sha256": "3a12502449404018845564e1bc48a26bce902e5acd5fc0987bae5b7c8ed8f46e",
+    "source": "lean/th-a0def04d7a2b.lean",
+    "stdout": "'frontierTripleIncidenceSwap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'frontierMapSumBoundTwo' depends on axioms: [propext, Classical.choice, Quot.sound]\n'frontierFilteredTripleCapacity' depends on axioms: [propext, Classical.choice, Quot.sound]\ndependency frontierFilteredTripleCapacity true\ndependency frontierFilteredTripleCapacity true\n"
+  }
+}

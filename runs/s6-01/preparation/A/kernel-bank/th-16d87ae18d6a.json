@@ -1,0 +1,14 @@
+{
+  "id": "th-16d87ae18d6a",
+  "author": "public",
+  "kind": "lean",
+  "claim": "k_overweight_completion_min : ∀ (b : Matrix) (a c d M : Nat), pop a ≤ M → pop c ≤ M → pop d ≤ M → 141 ≤ weight (b ++ [a,c,d]) → 141 ≤ weight b + pop a + 2*M ∧ 141 ≤ weight b + pop c + 2*M ∧ 141 ≤ weight b + pop d + 2*M",
+  "details": {
+    "declarations": {
+      "k_overweight_completion_min": "checked_prop k_overweight_completion_min \"∀ (b : Matrix) (a c d M : Nat), pop a ≤ M → pop c ≤ M → pop d ≤ M → 141 ≤ weight (b ++ [a,c,d]) → 141 ≤ weight b + pop a + 2*M ∧ 141 ≤ weight b + pop c + 2*M ∧ 141 ≤ weight b + pop d + 2*M\" \"by\\n  intro b a c d M ha hc hd hw\\n  simp only [weight_append, weight_cons] at hw\\n  have h0 : weight ([] : Matrix) = 0 := rfl\\n  rw [h0] at hw\\n  omega\"\n"
+    },
+    "sha256": "9adec2a7d28919bdee68e933c56e08ea40d8f11f2aaa3fb130277baed5d7dc3e",
+    "source": "lean/th-16d87ae18d6a.lean",
+    "stdout": "'k_overweight_completion_min' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  }
+}

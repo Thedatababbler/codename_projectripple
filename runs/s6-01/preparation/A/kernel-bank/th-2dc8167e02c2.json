@@ -1,0 +1,14 @@
+{
+  "id": "th-2dc8167e02c2",
+  "author": "public",
+  "kind": "lean",
+  "claim": "four_column_cap : ∀ a b c d m w : Nat, b ≤ m → c ≤ m → d ≤ m → 141 ≤ w+a+b+c+d → 141 ≤ w+a+3*m",
+  "details": {
+    "declarations": {
+      "four_column_cap": "checked_prop four_column_cap \"∀ a b c d m w : Nat, b ≤ m → c ≤ m → d ≤ m → 141 ≤ w+a+b+c+d → 141 ≤ w+a+3*m\" \"by intro a b c d m w hb hc hd h; omega\"\n"
+    },
+    "sha256": "5a76f07e6f8a9dace9b29c76476406499dc6f8bf695d08425107700b299bbd9e",
+    "source": "lean/th-2dc8167e02c2.lean",
+    "stdout": "'four_column_cap' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  }
+}

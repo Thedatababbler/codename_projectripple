@@ -1,0 +1,14 @@
+{
+  "id": "th-b346b4e42f49",
+  "author": "public",
+  "kind": "lean",
+  "claim": "sevenPointBudgetArithmetic : ∀ (d e : Fin 7 → Nat), (∀ i, 10 ≤ d i) → (∀ i, d i + 2 * e i ≤ 15) → 16 ≤ e 0 + e 1 + e 2 + e 3 + e 4 + e 5 + e 6 → False",
+  "details": {
+    "declarations": {
+      "sevenPointBudgetArithmetic": "checked_prop sevenPointBudgetArithmetic \"∀ (d e : Fin 7 → Nat), (∀ i, 10 ≤ d i) → (∀ i, d i + 2 * e i ≤ 15) → 16 ≤ e 0 + e 1 + e 2 + e 3 + e 4 + e 5 + e 6 → False\" \"by\\n  intro d e hd he hs\\n  have h0 : e 0 ≤ 2 := by have := hd 0; have := he 0; omega\\n  have h1 : e 1 ≤ 2 := by have := hd 1; have := he 1; omega\\n  have h2 : e 2 ≤ 2 := by have := hd 2; have := he 2; omega\\n  have h3 : e 3 ≤ 2 := by have := hd 3; have := he 3; omega\\n  have h4 : e 4 ≤ 2 := by have := hd 4; have := he 4; omega\\n  have h5 : e 5 ≤ 2 := by have := hd 5; have := he 5; omega\\n  have h6 : e 6 ≤ 2 := by have := hd 6; have := he 6; omega\\n  omega\"\n"
+    },
+    "sha256": "2af4fdf3ec402d923bccd64d5d3e839275a0a60b5794dbf0f6d2cab79d58cc4a",
+    "source": "lean/th-b346b4e42f49.lean",
+    "stdout": "'sevenPointBudgetArithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "th-a12677b15a35",
+  "author": "public",
+  "kind": "lean",
+  "claim": "frontierMapSumBoundTwo : ∀ (xs : List Nat) (g : Nat → Nat), (∀ x ∈ xs, g x ≤ 2) → (xs.map g).sum ≤ 2 * xs.length",
+  "details": {
+    "declarations": {
+      "frontierMapSumBoundTwo": "checked_prop frontierMapSumBoundTwo \"∀ (xs : List Nat) (g : Nat → Nat), (∀ x ∈ xs, g x ≤ 2) → (xs.map g).sum ≤ 2 * xs.length\" \"by\\n  intro xs g\\n  induction xs with\\n  | nil => simp\\n  | cons x xs ih =>\\n    intro h\\n    have hx := h x (by simp)\\n    have ht := ih (fun y hy => h y (by simp [hy]))\\n    simp only [List.map_cons, List.sum_cons, List.length_cons]\\n    omega\"\n"
+    },
+    "sha256": "2fe6f9d3951402f64a109f164c20ade212df660eaf545d544a5de6a1d7e04d14",
+    "source": "lean/th-a12677b15a35.lean",
+    "stdout": "'frontierMapSumBoundTwo' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "th-ec83982028d8",
+  "author": "public",
+  "kind": "lean",
+  "claim": "list_double_sum_swap : ∀ (xs ys : List Nat) (f : Nat → Nat → Nat), (xs.map (fun x => (ys.map (f x)).sum)).sum = (ys.map (fun y => (xs.map (fun x => f x y)).sum)).sum",
+  "details": {
+    "declarations": {
+      "list_double_sum_swap": "checked_prop list_double_sum_swap \"∀ (xs ys : List Nat) (f : Nat → Nat → Nat), (xs.map (fun x => (ys.map (f x)).sum)).sum = (ys.map (fun y => (xs.map (fun x => f x y)).sum)).sum\" \"by\\n  intro xs ys f\\n  have zero : (ys.map (fun _ => (0 : Nat))).sum = 0 := by\\n    induction ys with\\n    | nil => rfl\\n    | cons y ys ih => simp [ih]\\n  have add : ∀ (zs : List Nat) (g h : Nat → Nat), (zs.map (fun z => g z + h z)).sum = (zs.map g).sum + (zs.map h).sum := by\\n    intro zs g h\\n    induction zs with\\n    | nil => rfl\\n    | cons z zs ih => simp [ih, Nat.add_assoc, Nat.add_left_comm]\\n  induction xs with\\n  | nil => simpa using zero.symm\\n  | cons x xs ih =>\\n    simp only [List.map_cons, List.sum_cons]\\n    rw [add, ih]\"\n"
+    },
+    "sha256": "0b1b8fe0f69418d507290ebb4e3a178f28d04cc74cde43c446780bbe5f8e8aeb",
+    "source": "lean/th-ec83982028d8.lean",
+    "stdout": "'list_double_sum_swap' depends on axioms: [propext, Quot.sound]\n"
+  }
+}

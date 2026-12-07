@@ -1,0 +1,14 @@
+{
+  "id": "th-8564f5e42a5f",
+  "author": "public",
+  "kind": "lean",
+  "claim": "no143_profile11_arithmetic : ∀ x y z : Nat, x + y + z = 22 → 6*x + 10*y + 20*z ≤ 165 → 4*x ≤ 22 → False",
+  "details": {
+    "declarations": {
+      "no143_profile11_arithmetic": "checked_prop no143_profile11_arithmetic \"∀ x y z : Nat, x + y + z = 22 → 6*x + 10*y + 20*z ≤ 165 → 4*x ≤ 22 → False\" \"by\\n  intro x y z hn hi ho\\n  omega\"\n"
+    },
+    "sha256": "65a894655c7f2febd3e5cfd8270e4a10a6c9411b3a32282fed5351e28a55aa56",
+    "source": "lean/th-8564f5e42a5f.lean",
+    "stdout": "'no143_profile11_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  }
+}

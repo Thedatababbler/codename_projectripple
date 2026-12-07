@@ -1,0 +1,14 @@
+{
+  "id": "th-b9e9b4887324",
+  "author": "public",
+  "kind": "lean",
+  "claim": "heavy70_row_parity : ∀ (a b m : Nat), a+b=10 → a+3*b+m=15 → 1≤m",
+  "details": {
+    "declarations": {
+      "heavy70_row_parity": "checked_prop heavy70_row_parity \"∀ (a b m : Nat), a+b=10 → a+3*b+m=15 → 1≤m\" \"by omega\"\n"
+    },
+    "sha256": "8f1e890982b9e1acfa4d051691a1ab57402bc615815dd61218243e2ccd3592fc",
+    "source": "lean/th-b9e9b4887324.lean",
+    "stdout": "'heavy70_row_parity' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  }
+}

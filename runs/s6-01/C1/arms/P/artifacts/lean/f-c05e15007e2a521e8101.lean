@@ -1,0 +1,52 @@
+module
+public meta import Lean
+public import Std
+namespace Study
+abbrev Ruler := List Nat
+def diffs : List Nat → List Nat
+  | [] => []
+  | x :: xs => (xs.map (fun y => y-x)) ++ diffs xs
+def span (a : Ruler) : Nat := a.getLastD 0
+def Golomb (a : Ruler) : Prop := a.head? = some 0 ∧ a.Pairwise (· < ·) ∧ (diffs a).Nodup
+def Family (a : Ruler) : Prop := a.length = 29 ∧ Golomb a
+end Study
+open Study
+open Lean Elab Command
+
+public meta def readTerm (s : String) : CommandElabM (TSyntax `term) := do
+  match Parser.runParserCategory (← getEnv) `term s with
+  | .ok stx => pure ⟨stx⟩
+  | .error msg => throwError "{msg}"
+
+elab "checked_prop " id:ident ty:str body:str : command => do
+  let t ← readTerm ty.getString
+  let b ← readTerm body.getString
+  elabCommand (← `(public theorem $id : $t := $b))
+
+elab "checked_def " id:ident ty:str body:str : command => do
+  let t ← readTerm ty.getString
+  let b ← readTerm body.getString
+  elabCommand (← `(public noncomputable def $id : $t := $b))
+
+/-- Trace constants in the elaborated value, including saved local proofs and definitions. -/
+elab "trace_use " decl:ident fact:ident : command => do
+  let env ← getEnv
+  let target ← resolveGlobalConstNoOverload fact
+  let root ← resolveGlobalConstNoOverload decl
+  let mut pending := [root]
+  let mut seen : NameSet := {}
+  while !pending.isEmpty do
+    let name := pending.head!
+    pending := pending.tail!
+    if name == target then
+      logInfo m!"dependency {decl.getId} true"
+      return
+    if !seen.contains name && (env.getModuleIdxFor? name).isNone then
+      seen := seen.insert name
+      if let some info := env.find? name then
+        if let some value := info.value? (allowOpaque := true) then
+          pending := value.getUsedConstants.toList ++ pending
+  logInfo m!"dependency {decl.getId} false"
+
+checked_prop golombDiffMembershipOfRec "∀ (D : List Nat → List Nat), D [] = [] → (∀ z a, D (z :: a) = a.map (fun y => y - z) ++ D a) → ∀ (a : List Nat) (d : Nat), a.Pairwise (· < ·) → (d ∈ D a ↔ ∃ x ∈ a, ∃ y ∈ a, x < y ∧ y - x = d)" "by\n  intro D hn hc a\n  induction a with\n  | nil =>\n    intro d h\n    simp [hn]\n  | cons z a ih =>\n    intro d h\n    obtain ⟨hz, ha⟩ := List.pairwise_cons.mp h\n    rw [hc, List.mem_append, ih d ha]\n    constructor\n    · intro H\n      rcases H with H | ⟨x, hx, y, hy, hxy, hd⟩\n      · obtain ⟨y, hy, hd⟩ := List.mem_map.mp H\n        exact ⟨z, List.mem_cons_self, y, List.mem_cons_of_mem _ hy, hz y hy, hd⟩\n      · exact ⟨x, List.mem_cons_of_mem _ hx, y, List.mem_cons_of_mem _ hy, hxy, hd⟩\n    · rintro ⟨x, hx, y, hy, hxy, hd⟩\n      have hy' : y ∈ a := by\n        rcases List.mem_cons.mp hy with rfl | hy'\n        · rcases List.mem_cons.mp hx with rfl | hx'\n          · omega\n          · have H := hz x hx'\n            omega\n        · exact hy'\n      rcases List.mem_cons.mp hx with rfl | hx'\n      · exact Or.inl (List.mem_map.mpr ⟨y, hy', hd⟩)\n      · exact Or.inr ⟨x, hx', y, hy', hxy, hd⟩"
+#print axioms golombDiffMembershipOfRec

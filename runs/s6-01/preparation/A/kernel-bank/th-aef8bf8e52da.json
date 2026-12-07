@@ -1,0 +1,14 @@
+{
+  "id": "th-aef8bf8e52da",
+  "author": "public",
+  "kind": "lean",
+  "claim": "profile_143_heaviest_triple_obstruction : (22 * 20 + 165 : Nat) > 2 * 286 ∧ (21 * 20 + 35 + 120 : Nat) > 2 * 286",
+  "details": {
+    "declarations": {
+      "profile_143_heaviest_triple_obstruction": "checked_prop profile_143_heaviest_triple_obstruction \"(22 * 20 + 165 : Nat) > 2 * 286 ∧ (21 * 20 + 35 + 120 : Nat) > 2 * 286\" \"by decide\"\n"
+    },
+    "sha256": "057f856d5b82a21cd5004649a1ecf1ece4e114339b47de51720f59cdd3c1078b",
+    "source": "lean/th-aef8bf8e52da.lean",
+    "stdout": "'profile_143_heaviest_triple_obstruction' does not depend on any axioms\n"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "th-047703d35c96",
+  "author": "public",
+  "kind": "lean",
+  "claim": "listPointColumnSwap : ∀ {α β : Type} (rs : List α) (cs : List β) (f : α → β → Nat), (rs.map (fun r => (cs.map (f r)).sum)).sum = (cs.map (fun c => (rs.map (fun r => f r c)).sum)).sum",
+  "details": {
+    "declarations": {
+      "listPointColumnSwap": "checked_prop listPointColumnSwap \"∀ {α β : Type} (rs : List α) (cs : List β) (f : α → β → Nat), (rs.map (fun r => (cs.map (f r)).sum)).sum = (cs.map (fun c => (rs.map (fun r => f r c)).sum)).sum\" \"by\\n  intro α β rs cs f\\n  have split : ∀ (xs : List β) (g h : β → Nat), (xs.map (fun x => g x + h x)).sum = (xs.map g).sum + (xs.map h).sum := by\\n    intro xs g h\\n    induction xs with\\n    | nil => rfl\\n    | cons x xs ih =>\\n      simp only [List.map_cons, List.sum_cons, ih]\\n      omega\\n  induction rs with\\n  | nil =>\\n    simp only [List.map_nil, List.sum_nil]\\n    induction cs with\\n    | nil => rfl\\n    | cons c cs ih => simpa only [List.map_cons, List.sum_cons, Nat.zero_add] using ih\\n  | cons r rs ih =>\\n    simp only [List.map_cons, List.sum_cons]\\n    rw [split, ih]\"\n"
+    },
+    "sha256": "f6a1eede6df4ea6cc4b81244264c16e1c111d3b19a30fd924a23f1ec9ca3ac41",
+    "source": "lean/th-047703d35c96.lean",
+    "stdout": "'listPointColumnSwap' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  }
+}

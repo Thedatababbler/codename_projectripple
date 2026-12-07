@@ -1,0 +1,14 @@
+{
+  "id": "th-e1e2966a5279",
+  "author": "public",
+  "kind": "lean",
+  "claim": "valid_triple_capacity_branch2 : ∀ (m : Matrix) (t : Nat), Valid m → t ∈ triples → m.countP (covers t) ≤ 2",
+  "details": {
+    "declarations": {
+      "valid_triple_capacity_branch2": "checked_prop valid_triple_capacity_branch2 \"∀ (m : Matrix) (t : Nat), Valid m → t ∈ triples → m.countP (covers t) ≤ 2\" \"by\\n  intro m t hv ht\\n  unfold Valid validB at hv\\n  simp only [Bool.and_eq_true, List.all_eq_true, decide_eq_true_eq] at hv\\n  grind\"\n"
+    },
+    "sha256": "a2c2f2d2154a0877200a16aa075d90dfe3a3bd6cccf6f8127164783790917ca5",
+    "source": "lean/th-e1e2966a5279.lean",
+    "stdout": "'valid_triple_capacity_branch2' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  }
+}

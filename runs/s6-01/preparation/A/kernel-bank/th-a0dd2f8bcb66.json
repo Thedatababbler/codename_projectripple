@@ -1,0 +1,14 @@
+{
+  "id": "th-a0dd2f8bcb66",
+  "author": "public",
+  "kind": "lean",
+  "claim": "localSevenMoment : ∀ (l : List Nat), (∀ k ∈ l, k ≤ 4) → 3 * l.sum + 2 * (l.map (fun k => if k ≤ 2 then 1 else 0)).sum ≤ 8 * l.length + (l.map (fun k => if k = 4 then 4 else if k = 3 then 1 else 0)).sum",
+  "details": {
+    "declarations": {
+      "localSevenMoment": "checked_prop localSevenMoment \"∀ (l : List Nat), (∀ k ∈ l, k ≤ 4) → 3 * l.sum + 2 * (l.map (fun k => if k ≤ 2 then 1 else 0)).sum ≤ 8 * l.length + (l.map (fun k => if k = 4 then 4 else if k = 3 then 1 else 0)).sum\" \"by\\n  intro l\\n  induction l with\\n  | nil => decide\\n  | cons k l ih =>\\n    intro h\\n    have hk : k ≤ 4 := h k (by simp)\\n    have ht : ∀ j ∈ l, j ≤ 4 := by\\n      intro j hj\\n      exact h j (List.mem_cons_of_mem _ hj)\\n    have hi := ih ht\\n    have hr : 3*k + 2*(if k ≤ 2 then 1 else 0) ≤ 8 + (if k = 4 then 4 else if k = 3 then 1 else 0) := by\\n      by_cases h4 : k = 4\\n      · simp [h4]\\n      by_cases h3 : k = 3\\n      · simp [h3]\\n      have h2 : k ≤ 2 := by omega\\n      simp [h2, h4, h3]\\n      omega\\n    simp only [List.sum_cons, List.map_cons, List.length_cons]\\n    omega\"\n"
+    },
+    "sha256": "2fbc8d4a18073cc00691ea4fd105c67e72ed3cf4ae7254ee2d85a5851ad46002",
+    "source": "lean/th-a0dd2f8bcb66.lean",
+    "stdout": "'localSevenMoment' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  }
+}

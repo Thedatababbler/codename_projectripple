@@ -1,0 +1,14 @@
+{
+  "id": "th-9819c279d005",
+  "author": "public",
+  "kind": "lean",
+  "claim": "degree143_row_types_arithmetic : ∀ (r t : Nat), 5*r+t ≤ 60 → r ≤ 12 ∧ (r = 12 → t = 0) ∧ (5*r+t=60 → r=12 ∨ (r=11 ∧ t=5) ∨ r≤10)",
+  "details": {
+    "declarations": {
+      "degree143_row_types_arithmetic": "checked_prop degree143_row_types_arithmetic \"∀ (r t : Nat), 5*r+t ≤ 60 → r ≤ 12 ∧ (r = 12 → t = 0) ∧ (5*r+t=60 → r=12 ∨ (r=11 ∧ t=5) ∨ r≤10)\" \"by omega\"\n"
+    },
+    "sha256": "12a2ac80eb66a6db9deffc21ad91591bd761b3cb71e2a156ef841d324dacd955",
+    "source": "lean/th-9819c279d005.lean",
+    "stdout": "'degree143_row_types_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  }
+}

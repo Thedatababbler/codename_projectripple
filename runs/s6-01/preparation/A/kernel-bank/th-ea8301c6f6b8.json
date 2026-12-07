@@ -1,0 +1,14 @@
+{
+  "id": "th-ea8301c6f6b8",
+  "author": "public",
+  "kind": "lean",
+  "claim": "valid_cover_signature_probe2 : ∀ (m : Matrix) (t : Nat), Valid m → t ∈ triples → m.countP (covers t) ≤ 2 → m.countP (covers t) ≤ 2",
+  "details": {
+    "declarations": {
+      "valid_cover_signature_probe2": "checked_prop valid_cover_signature_probe2 \"∀ (m : Matrix) (t : Nat), Valid m → t ∈ triples → m.countP (covers t) ≤ 2 → m.countP (covers t) ≤ 2\" \"by intro m t h ht hcount; exact hcount\"\n"
+    },
+    "sha256": "7fbe817d6544a3de34cb966f7d1d4bc61b640570053f20bd937b2312b017b1aa",
+    "source": "lean/th-ea8301c6f6b8.lean",
+    "stdout": "'valid_cover_signature_probe2' depends on axioms: [propext, Classical.choice]\n"
+  }
+}

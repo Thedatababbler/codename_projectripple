@@ -1,0 +1,27 @@
+{
+  "name": "Merged",
+  "isModule": true,
+  "plugins": [],
+  "dynlibs": [],
+  "options": {},
+  "importArts": {
+    "Ripple.S0.Basic": [
+      [
+        "Ripple/S0/Basic.olean"
+      ],
+      []
+    ],
+    "Ripple.S0.Snapshot": [
+      [
+        "Ripple/S0/Snapshot.olean"
+      ],
+      []
+    ],
+    "Facts": [
+      [
+        "Facts.olean"
+      ],
+      []
+    ]
+  }
+}

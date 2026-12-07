@@ -1,0 +1,14 @@
+{
+  "id": "th-a61dc7c63fb5",
+  "author": "public",
+  "kind": "lean",
+  "claim": "no_two_twelve_rows_143 : ∀ (r s t u p P : Nat), 5*r+t ≤ 60 → 5*s+u ≤ 60 → r+s ≤ 18+t+u+p → 5*p ≤ P → P ≤ 22 → r=12 → s=12 → False",
+  "details": {
+    "declarations": {
+      "no_two_twelve_rows_143": "checked_prop no_two_twelve_rows_143 \"∀ (r s t u p P : Nat), 5*r+t ≤ 60 → 5*s+u ≤ 60 → r+s ≤ 18+t+u+p → 5*p ≤ P → P ≤ 22 → r=12 → s=12 → False\" \"by\\n  intro r s t u p P hr hs hinc hp hP h12r h12s\\n  omega\"\n"
+    },
+    "sha256": "87ad6bfef3ef59e52a39c75b0b83082c4b2941d92fde4199514f405eba381325",
+    "source": "lean/th-a61dc7c63fb5.lean",
+    "stdout": "'no_two_twelve_rows_143' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  }
+}

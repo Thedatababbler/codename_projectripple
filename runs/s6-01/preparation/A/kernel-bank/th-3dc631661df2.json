@@ -1,0 +1,14 @@
+{
+  "id": "th-3dc631661df2",
+  "author": "public",
+  "kind": "lean",
+  "claim": "heavy_support_11_exact_profiles : ∀ (a b c d e : Nat), a + 2*b + 3*c + 4*d + 5*e = 35 → b + 3*c + 6*d + 10*e ≤ 40 → 11 ≤ a+b+c+d+e ∧ (a+b+c+d+e = 11 → (a=0 ∧ b=0 ∧ c=9 ∧ d=2 ∧ e=0) ∨ (a=0 ∧ b=1 ∧ c=7 ∧ d=3 ∧ e=0) ∨ (a=0 ∧ b=0 ∧ c=10 ∧ d=0 ∧ e=1))",
+  "details": {
+    "declarations": {
+      "heavy_support_11_exact_profiles": "checked_prop heavy_support_11_exact_profiles \"∀ (a b c d e : Nat), a + 2*b + 3*c + 4*d + 5*e = 35 → b + 3*c + 6*d + 10*e ≤ 40 → 11 ≤ a+b+c+d+e ∧ (a+b+c+d+e = 11 → (a=0 ∧ b=0 ∧ c=9 ∧ d=2 ∧ e=0) ∨ (a=0 ∧ b=1 ∧ c=7 ∧ d=3 ∧ e=0) ∨ (a=0 ∧ b=0 ∧ c=10 ∧ d=0 ∧ e=1))\" \"by\\n  intro a b c d e hs hp\\n  constructor\\n  · omega\\n  · intro hn\\n    have h : 3*a+b+e ≤ 1 := by omega\\n    by_cases hb : b = 0\\n    · by_cases he : e = 0 <;> omega\\n    · omega\"\n"
+    },
+    "sha256": "82aee5b94177112e1b5d3abdd4108679d7b252d8ac68daceb88e49e3b088289b",
+    "source": "lean/th-3dc631661df2.lean",
+    "stdout": "'heavy_support_11_exact_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  }
+}

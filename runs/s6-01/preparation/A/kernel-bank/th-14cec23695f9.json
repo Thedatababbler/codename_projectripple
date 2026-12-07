@@ -1,0 +1,14 @@
+{
+  "id": "th-14cec23695f9",
+  "author": "public",
+  "kind": "lean",
+  "claim": "pair_budget_excludes_nine_and_up_at_143 : ∀ (p q : Nat), p ≤ 78 → q ≤ p → 36 ≤ q → 375 ≤ 5 * (p-q) + 4*q → False",
+  "details": {
+    "declarations": {
+      "pair_budget_excludes_nine_and_up_at_143": "checked_prop pair_budget_excludes_nine_and_up_at_143 \"∀ (p q : Nat), p ≤ 78 → q ≤ p → 36 ≤ q → 375 ≤ 5 * (p-q) + 4*q → False\" \"by intro p q hp hqp hq h; omega\"\n"
+    },
+    "sha256": "c8384aca4e33eeaae1fda323fda70a60c8fc14695e62581a4425b51e569a715d",
+    "source": "lean/th-14cec23695f9.lean",
+    "stdout": "'pair_budget_excludes_nine_and_up_at_143' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  }
+}

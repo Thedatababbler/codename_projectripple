@@ -1,0 +1,14 @@
+{
+  "id": "th-dfc2bebc96fd",
+  "author": "public",
+  "kind": "lean",
+  "claim": "weightedListTranspose : ∀ (A B : List Nat) (f : Nat → Nat → Nat), (A.map (fun a => (B.map (f a)).sum)).sum = (B.map (fun b => (A.map (fun a => f a b)).sum)).sum",
+  "details": {
+    "declarations": {
+      "weightedListTranspose": "checked_prop weightedListTranspose \"∀ (A B : List Nat) (f : Nat → Nat → Nat), (A.map (fun a => (B.map (f a)).sum)).sum = (B.map (fun b => (A.map (fun a => f a b)).sum)).sum\" \"by\\n  have addsum : ∀ (L : List Nat) (g h : Nat → Nat), (L.map (fun t => g t + h t)).sum = (L.map g).sum + (L.map h).sum := by\\n    intro L g h\\n    induction L with\\n    | nil => rfl\\n    | cons x xs ih => simp only [List.map_cons, List.sum_cons, ih]; omega\\n  intro A B f\\n  induction A with\\n  | nil =>\\n    induction B with\\n    | nil => rfl\\n    | cons b bs ih => simpa [List.map_cons, List.sum_cons] using ih\\n  | cons a as ih =>\\n    simp only [List.map_cons, List.sum_cons, ih]\\n    exact (addsum B (f a) (fun b => (as.map (fun a => f a b)).sum)).symm\"\n"
+    },
+    "sha256": "c70af1e863ded1e7239536375498f877f14b15a6aef6d4400700ab4e02b515e5",
+    "source": "lean/th-dfc2bebc96fd.lean",
+    "stdout": "'weightedListTranspose' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  }
+}

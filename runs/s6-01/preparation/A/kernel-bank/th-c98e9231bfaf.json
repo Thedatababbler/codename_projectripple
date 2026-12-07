@@ -1,0 +1,14 @@
+{
+  "id": "th-c98e9231bfaf",
+  "author": "public",
+  "kind": "lean",
+  "claim": "k_three_completion_count : ∀ (b : Matrix) (a c d t : Nat), (b.countP (covers t) + (if covers t a then 1 else 0) + (if covers t c then 1 else 0) + (if covers t d then 1 else 0) ≤ 2) ↔ ((b ++ [a,c,d]).countP (covers t) ≤ 2)",
+  "details": {
+    "declarations": {
+      "k_three_completion_count": "checked_prop k_three_completion_count \"∀ (b : Matrix) (a c d t : Nat), (b.countP (covers t) + (if covers t a then 1 else 0) + (if covers t c then 1 else 0) + (if covers t d then 1 else 0) ≤ 2) ↔ ((b ++ [a,c,d]).countP (covers t) ≤ 2)\" \"by\\n  intro b a c d t\\n  simp only [List.countP_append, List.countP_cons, List.countP_nil]\\n  split <;> split <;> split <;> omega\"\n"
+    },
+    "sha256": "183c021dcdd9702142b987a510b86a230bc8202a33c96dbc3bd66c1660baea89",
+    "source": "lean/th-c98e9231bfaf.lean",
+    "stdout": "'k_three_completion_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  }
+}
